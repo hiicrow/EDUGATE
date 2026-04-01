@@ -1,0 +1,523 @@
+/* ========= GLOBAL ========= */
+
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0d0d11;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ========= NAVBAR ========= */
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(15,15,15,0.95);
+  backdrop-filter: blur(10px);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 999;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+}
+
+.nav-logo img {
+  width: 160px;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+}
+
+.nav-links a {
+  color: #ff4d6d;
+  font-size: 16px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ff758c;
+  text-shadow: 0 0 8px rgba(255,117,140,0.6);
+}
+
+#studentBtn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#studentBtn:hover {
+  background: #e02424;
+}
+
+/* ========== LOGIN PANEL ========== */
+
+.login-panel {
+  position: absolute;
+  top: 56px;
+  right: 30px;
+  width: 300px;
+  background: rgba(255,255,255,0.25);
+  backdrop-filter: blur(15px);
+  padding: 22px;
+  border-radius: 10px;
+  display: none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  z-index: 1000;
+}
+
+.login-panel input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 6px 0;
+  border: 1px solid #aaa;
+  border-radius: 6px;
+  background: white;
+  color: black;
+}
+
+.login-panel button {
+  width: 100%;
+  padding: 10px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.login-panel small {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: #eee;
+}
+
+/* ========= HERO ========= */
+
+.hero-section {
+  margin-top: 80px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 100px;
+  min-height: 550px;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 150, 250, 0.85),
+    rgba(100, 0, 200, 0.85),
+    rgba(60, 0, 120, 0.95),
+    rgba(0, 80, 140, 0.85)
+  );
+  color: white;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+
+.hero-left h1 {
+  font-size: 48px;
+  margin: 8px 0;
+}
+
+.hero-left p {
+  margin: 14px 0;
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.hero-badge {
+  margin-top: 8px;
+  font-size: 18px;
+  opacity: 0.9;
+}
+
+/* ========= DEPARTMENTS ========= */
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 22px;
+  padding: 0 80px 60px;
+}
+
+.card {
+  background: rgba(255,255,255,0.07);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  transition: 0.28s ease;
+}
+
+.card:hover {
+  background: rgba(255,255,255,0.12);
+  transform: translateY(-5px);
+}
+
+.card h4 {
+  font-size: 18px;
+  color: #00eaff;
+}
+
+/* ========= FACULTY ========= */
+
+.faculty-section {
+  padding: 60px 20px;
+  background: #0d0d0d;
+  text-align: center;
+}
+
+.section-title {
+  color: white;
+  margin-bottom: 40px;
+  font-size: 28px;
+}
+
+/* Grid Layout */
+.faculty-grid {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+/* Card Design */
+.faculty-card {
+  background: linear-gradient(145deg, #1e1e1e, #2a2a2a);
+  padding: 25px;
+  border-radius: 15px;
+  width: 220px;
+  text-align: center;
+  transition: all 0.4s ease;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* 🔥 Hover Effect */
+.faculty-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255, 75, 43, 0.4);
+}
+
+/* Image Styling */
+.faculty-card img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+/* Image Zoom on Hover */
+.faculty-card:hover img {
+  transform: scale(1.1);
+}
+
+/* Name Styling */
+.faculty-card h4 {
+  margin-top: 15px;
+  color: #ff4b2b;
+  transition: 0.3s;
+}
+
+/* Name Animation */
+.faculty-card:hover h4 {
+  letter-spacing: 1px;
+}
+
+/* Role Text */
+.faculty-card p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+
+
+
+/* ========= ADMISSIONS ========= */
+
+.admissions-section {
+  text-align: center;
+  padding: 60px 20px;
+  background: #0c0c12;
+}
+
+.admissions-section button {
+  margin-top: 18px;
+  padding: 12px 32px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.admissions-section button:hover {
+  background: darkred;
+}
+
+/* ========= NEWS ========= */
+
+.news-section {
+  background: #0a0a0f;
+  padding: 80px 60px;
+  text-align: center;
+}
+
+.news-grid {
+  display: flex;
+  gap: 28px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.news-card {
+  background: rgba(255,255,255,0.08);
+  border-radius: 14px;
+  width: 300px;
+  box-shadow: 0 6px 22px rgba(0,0,0,0.45);
+  display: flex;
+  flex-direction: column;
+  transition: 0.28s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-5px);
+}
+
+.news-image {
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 14px 14px 0 0;
+}
+
+.news-headline {
+  font-size: 20px;
+  margin: 16px 12px 6px;
+  color: white;
+  text-align: left;
+}
+
+.news-text {
+  font-size: 14px;
+  color: #ccc;
+  margin: 4px 12px;
+  flex-grow: 1;
+}
+
+.news-link {
+  font-size: 14px;
+  color: #dc2626;
+  margin: 10px 12px 16px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* ========= FOOTER ========= */
+
+.site-footer {
+  background: #0a0a0f;
+  padding: 24px 40px;
+  text-align: center;
+  color: #ccc;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  margin-top: 60px;
+}
+
+.footer-logo img {
+  width: 32px;
+  height: 32px;
+}
+.login-body {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.login-box {
+  background: #111;
+  padding: 40px;
+  width: 350px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  border: none;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+/* ===== ADMIN LAYOUT ===== */
+
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+}
+
+.sidebar {
+  width: 250px;
+  background: #111827;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar .logo {
+  color: #22d3ee;
+  margin-bottom: 30px;
+}
+
+.sidebar button {
+  background: none;
+  border: none;
+  color: #cbd5e1;
+  text-align: left;
+  padding: 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.sidebar button:hover {
+  background: #1f2937;
+  color: white;
+}
+
+.sidebar .logout {
+  margin-top: auto;
+  background: #dc2626;
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+}
+
+.topbar {
+  margin-bottom: 30px;
+}
+
+.cards {
+  display: flex;
+  gap: 20px;
+}
+
+.card {
+  background: #1f2937;
+  padding: 25px;
+  border-radius: 12px;
+  flex: 1;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  background: #273549;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+.form-row {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.form-row input {
+  padding: 10px;
+  border-radius: 6px;
+  border: none;
+  flex: 1;
+}
+
+.form-row button {
+  background: #22d3ee;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.table-container {
+  background: #1f2937;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #111827;
+}
+
+tr:nth-child(even) {
+  background: #273549;
+}
+
+.delete-btn {
+  background: #dc2626;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* ===== Student layou ===== */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}

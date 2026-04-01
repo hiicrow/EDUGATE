@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>GEHU Admin Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+ <aside class="sidebar">
+  <h2 class="logo">GEHU Admin</h2>
+  <nav>
+    <button onclick="showDashboard()">🏠 Dashboard</button>
+    <button onclick="showStudents()">🎓 Manage Students</button>
+    <button onclick="showAttendance()">📅 Attendance</button>
+    <button onclick="logout()" class="logout">🚪 Logout</button>
+  </nav>
+</aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <h1>Admin Control Panel ⚙</h1>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section id="dashboardSection" class="section active">
+      <div class="cards">
+        <div class="card">
+          <h3>Total Students</h3>
+          <h2 id="totalStudents">0</h2>
+        </div>
+        <div class="card">
+          <h3>Total Courses</h3>
+          <h2>32</h2>
+        </div>
+        <div class="card">
+          <h3>Faculty Members</h3>
+          <h2>18</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section id="studentsSection" class="section">
+
+      <h2>Manage Students</h2>
+
+      <div class="form-row">
+        <input id="id" placeholder="Student ID">
+        <input id="password" placeholder="Password">
+        <input id="name" placeholder="Full Name">
+        <input id="course" placeholder="Course">
+        <input id="year" placeholder="Year">
+        <button onclick="addStudent()">Add Student</button>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Course</th>
+              <th>Year</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="studentTable"></tbody>
+        </table>
+      </div>
+
+    </section>
+    <section id="attendanceSection" class="section">
+
+  <h2>Mark Attendance</h2>
+
+  <div class="form-row">
+    <input id="attStudentId" placeholder="Student ID">
+    <input type="date" id="attDate">
+    <select id="attStatus">
+      <option value="Present">Present</option>
+      <option value="Absent">Absent</option>
+    </select>
+    <button onclick="markAttendance()">Submit</button>
+  </div>
+
+</section>
+<select id="filterStatus" onchange="applyFilter()">
+    <option value="All">All</option>
+    <option value="Present">Present</option>
+    <option value="Absent">Absent</option>
+</select>
+
+<h3 id="percentage"></h3>
+
+<table border="1" width="100%" id="attendanceTable">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+  </main>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000/api";
+
+/* ==========================
+   PROTECT PAGE
+========================== */
+
+if (localStorage.getItem("role") !== "admin") {
+  window.location.href = "login.html";
+}
+
+/* ==========================
+   SECTION SWITCHING
+========================== */
+
+function hideAllSections() {
+  document.querySelectorAll(".section").forEach(sec => {
+    sec.classList.remove("active");
+  });
+}
+
+function showDashboard() {
+  hideAllSections();
+  document.getElementById("dashboardSection").classList.add("active");
+}
+
+function showStudents() {
+  hideAllSections();
+  document.getElementById("studentsSection").classList.add("active");
+  loadStudents();
+}
+
+function showAttendance() {
+  hideAllSections();
+  document.getElementById("attendanceSection").classList.add("active");
+}
+
+/* ==========================
+   LOAD STUDENTS
+========================== */
+
+async function loadStudents() {
+  const res = await fetch(`${API}/students`);
+  const students = await res.json();
+
+  document.getElementById("totalStudents").innerText = students.length;
+
+  const table = document.getElementById("studentTable");
+  table.innerHTML = "";
+
+  students.forEach(student => {
+    table.innerHTML += `
+      <tr>
+        <td>${student.id}</td>
+        <td>${student.name}</td>
+        <td>${student.course}</td>
+        <td>${student.year}</td>
+        <td>
+          <button class="delete-btn" onclick="deleteStudent('${student.id}')">Delete</button>
+          <button onclick="viewAttendance('${student.id}')">View</button>
+        </td>
+      </tr>
+    `;
+  });
+}
+
+/* ==========================
+   ADD STUDENT (WITH PASSWORD)
+========================== */
+
+async function addStudent() {
+  const id = document.getElementById("id").value;
+  const password = document.getElementById("password").value;
+  const name = document.getElementById("name").value;
+  const course = document.getElementById("course").value;
+  const year = document.getElementById("year").value;
+
+  if (!id || !password || !name) {
+    alert("Fill all required fields");
+    return;
+  }
+
+  await fetch(`${API}/students`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, password, name, course, year })
+  });
+
+  alert("Student Added + Login Created");
+
+  loadStudents();
+}
+
+/* ==========================
+   DELETE STUDENT
+========================== */
+
+async function deleteStudent(id) {
+  await fetch(`${API}/students/${id}`, {
+    method: "DELETE"
+  });
+
+  loadStudents();
+}
+
+/* ==========================
+   MARK ATTENDANCE
+========================== */
+
+async function markAttendance() {
+  const studentId = document.getElementById("attStudentId").value;
+  const date = document.getElementById("attDate").value;
+  const status = document.getElementById("attStatus").value;
+
+  if (!studentId || !date) {
+    alert("Fill all fields");
+    return;
+  }
+
+  await fetch(`${API}/attendance`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ studentId, date, status })
+  });
+
+  alert("Attendance marked ✅");
+
+  loadAllAttendance();
+}
+/* ==========================
+   VIEW ATTENDANCE
+========================== */
+
+async function viewAttendance(studentId) {
+  showAttendance();
+
+  const res = await fetch(`${API}/attendance/${studentId}`);
+  const data = await res.json();
+
+  const section = document.getElementById("attendanceSection");
+
+  let html = `
+    <h2>Attendance of ${studentId}</h2>
+    <div style="margin-top:20px;">
+  `;
+
+  data.forEach(a => {
+    html += `
+      <div style="padding:10px; margin:5px 0; background:#1f2937; border-radius:6px;">
+        ${a.date} - <strong>${a.status}</strong>
+      </div>
+    `;
+  });
+
+  html += "</div>";
+
+  section.innerHTML += html;
+}
+
+/* ==========================
+   LOGOUT
+========================== */
+
+function logout() {
+  localStorage.removeItem("role");
+  window.location.href = "login.html";
+}
+
+loadStudents();
+</script>
+</body>
+</html>
